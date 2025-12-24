@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Zollo Enterprises</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* Reset & basic styling */
+body, html { margin: 0; padding: 0; font-family: Arial, sans-serif; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* Header */
+#header { display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; background: #111; color: #fff; }
+#header .logo { height: 50px; }
+#header ul { display: flex; gap: 20px; }
+#header ul li a { color: #fff; padding: 5px 10px; }
+#header ul li a.active, #header ul li a:hover { background: #f90; border-radius: 5px; }
+
+/* Hero */
+#hero-about { text-align: center; padding: 50px 20px; background: #f2f2f2; }
+#hero-about h1 { font-size: 36px; margin-bottom: 10px; }
+#hero-about p { font-size: 18px; margin-bottom: 20px; }
+#hero-about img { max-width: 100%; height: auto; border-radius: 10px; }
+
+/* Sections */
+.section-p1 { padding: 50px 20px; max-width: 1200px; margin: auto; }
+h2 { text-align: center; margin-bottom: 20px; }
+.mv-box { text-align: center; padding: 20px; }
+.mv-box i { font-size: 36px; color: #f90; margin-bottom: 10px; }
+.values-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.value-box { text-align: center; padding: 20px; width: 220px; border: 1px solid #ddd; border-radius: 10px; }
+.value-box i { font-size: 28px; color: #f90; margin-bottom: 10px; }
+
+/* Footer */
+.footer { display: flex; flex-wrap: wrap; justify-content: space-around; background: #111; color: #fff; padding: 40px 20px; }
+.footer .col { margin-bottom: 20px; }
+.footer h4 { margin-bottom: 10px; }
+.footer a { color: #fff; display: block; margin: 5px 0; }
+.footer-newsletter input { padding: 10px; width: 70%; margin-bottom: 10px; border: none; border-radius: 5px; }
+.footer-newsletter button { padding: 10px 15px; background: #f90; border: none; border-radius: 5px; cursor: pointer; color: #fff; }
+.footer-bottom { text-align: center; background: #000; color: #fff; padding: 10px; }
+
+/* Modal */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); }
+.modal-content { background: #fff; margin: 5% auto; padding: 20px; width: 80%; max-height: 80vh; overflow-y: auto; border-radius: 10px; }
+.modal-content h2 { margin-top: 0; }
+.close { float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+
+/* Responsive */
+@media(max-width:768px){
+    .values-container { flex-direction: column; align-items: center; }
+    #header { flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<section id="header">
+    <a href="index.html"><img src="icons/logo.png" class="logo" alt="Zollo Logo"></a>
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a class="active" href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+        </ul>
+    </div>
+</section>
+
+<!-- Hero -->
+<section id="hero-about">
+    <h1>About Zollo Enterprises</h1>
+    <p>Your trusted source for quality laptops and tech solutions in Kenya.</p>
+    <img src="images/banner.jpg" alt="Laptops">
+</section>
+
+<!-- Our Story -->
+<section id="our-story" class="section-p1">
+    <h2>Our Story</h2>
+    <p>Zollo Enterprises started with a vision to provide high-quality laptops and accessories to every Kenyan. 
+       We believe in technology that empowers people, whether for work, study, or entertainment.</p>
+    <p>Since our founding, we have grown to become one of the most trusted laptop retailers in Nairobi and beyond, 
+       offering top brands, affordable prices, and exceptional customer service.</p>
+</section>
+
+<!-- Mission & Vision -->
+<section id="mission-vision" class="section-p1">
+    <div class="mv-box">
+        <i class="fas fa-bullseye"></i>
+        <h3>Our Mission</h3>
+        <p>To provide reliable laptops and accessories that meet the needs of every customer with honesty and integrity.</p>
+    </div>
+    <div class="mv-box">
+        <i class="fas fa-eye"></i>
+        <h3>Our Vision</h3>
+        <p>To be the leading laptop and tech solutions provider across Kenya, known for quality, trust, and innovation.</p>
+    </div>
+</section>
+
+<!-- Our Values -->
+<section id="values" class="section-p1">
+    <h2>Our Values</h2>
+    <div class="values-container">
+        <div class="value-box">
+            <i class="fas fa-handshake"></i>
+            <h4>Trust</h4>
+            <p>We prioritize honesty and transparency with all our customers.</p>
+        </div>
+        <div class="value-box">
+            <i class="fas fa-star"></i>
+            <h4>Quality</h4>
+            <p>We only offer top-notch laptops and accessories from trusted brands.</p>
+        </div>
+        <div class="value-box">
+            <i class="fas fa-headset"></i>
+            <h4>Support</h4>
+            <p>24/7 customer service to assist you with your needs.</p>
+        </div>
+        <div class="value-box">
+            <i class="fas fa-globe"></i>
+            <h4>Innovation</h4>
+            <p>We stay ahead of trends to bring the latest technology to you.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="col footer-about">
+        <img src="icons/logo.png" class="footer-logo" alt="Logo">
+        <h4>Contact</h4>
+        <p><i class="fas fa-location-dot"></i> Nairobi, Kenya</p>
+        <p><strong>Phone: </strong> 0757 354 567</p>
+        <p><strong>Hours: </strong> 24/7 Available</p>
+
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-tiktok"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-youtube"></i>
+        </div>
+    </div>
+
+    <div class="col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a class="active" href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+    </div>
+    <div>
+
+        <h4>Customer Service</h4>
+        <a href="javascript:void(0)" onclick="openModal('faqModal','faq')">FAQ</a>
+        <a href="javascript:void(0)" onclick="openModal('faqModal','warranty')">Warranty</a>
+        <a href="javascript:void(0)" onclick="openModal('faqModal','returns')">Returns</a>
+        <a href="javascript:void(0)" onclick="openModal('faqModal','shipping')">Shipping Info</a>
+        <a href="javascript:void(0)" onclick="openModal('faqModal','privacy')">Privacy Policy</a>
+    </div>
+
+    <div class="col footer-newsletter">
+        <h4>Subscribe</h4>
+        <p>Get updates on new laptops and exclusive offers.</p>
+        <form>
+            <input type="email" placeholder="Your email address">
+            <button type="submit" class="btn">Subscribe</button>
+        </form>
+    </div>
+</footer>
+
+<div class="footer-bottom">
+    <p>&copy; 2025 Zollo Enterprises | All Rights Reserved</p>
+</div>
+
+<!-- Customer Service Modal -->
+<div class="modal" id="faqModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('faqModal')">&times;</span>
+    <h2>Customer Service</h2>
+
+    <div id="faq">
+      <h3>Frequently Asked Questions</h3>
+      <p><strong>How do I place an order?</strong><br>
+      Browse products, click "Add to Cart", then go to checkout. Fill in your shipping details and complete payment.</p>
+      <p><strong>What payment methods do you accept?</strong><br>
+      M-Pesa, Cash on Delivery, and mobile banking.</p>
+      <p><strong>Can I cancel or modify my order?</strong><br>
+      Orders can be cancelled or modified within 1 hour of placing them. Contact support immediately.</p>
+      <p><strong>Do you offer warranties?</strong><br>
+      Yes, 6–12 months depending on product.</p>
+      <hr>
+    </div>
+
+    <div id="warranty">
+      <h3>Warranty Policy</h3>
+      <p>All products have a manufacturer warranty covering defects.</p>
+      <ul>
+        <li>6–12 months depending on product</li>
+        <li>Does not cover accidental damage or misuse</li>
+        <li>Provide proof of purchase to claim warranty</li>
+      </ul>
+      <p>Email: <a href="mailto:support@yourstore.com">support@yourstore.com</a></p>
+      <hr>
+    </div>
+
+    <div id="returns">
+      <h3>Returns & Refunds</h3>
+      <p>Returns accepted within 7 days if items are in original condition.</p>
+      <ul>
+        <li>Item must be unused and in original packaging</li>
+        <li>Include proof of purchase</li>
+        <li>Refunds processed within 3–5 working days after receiving item</li>
+      </ul>
+      <p>Email: <a href="mailto:support@yourstore.com">support@yourstore.com</a></p>
+      <hr>
+    </div>
+
+    <div id="shipping">
+      <h3>Shipping Information</h3>
+      <p>We deliver across Kenya. Delivery timelines are as follows:</p>
+      <ul>
+        <li><strong>Nairobi:</strong> Same/Next day</li>
+        <li><strong>Other major cities:</strong> 2–3 working days</li>
+        <li><strong>Rural areas:</strong> 3–5 working days</li>
+      </ul>
+      <p>Delivery fees depend on your location and are calculated at checkout.</p>
+      <hr>
+    </div>
+
+    <div id="privacy">
+      <h3>Privacy Policy</h3>
+      <p>Your privacy is important. We handle your data carefully:</p>
+      <ul>
+        <li>Only collect information needed to process orders</li>
+        <li>Data is never sold or shared with third parties</li>
+        <li>Emails used only for order updates or subscribed offers</li>
+        <li>All payments handled securely via trusted gateways</li>
+      </ul>
+      <p>Email: <a href="mailto:privacy@yourstore.com">privacy@yourstore.com</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal JS -->
+<script>
+function openModal(id, sectionId = null) {
+  const modal = document.getElementById(id);
+  modal.style.display = "block";
+
+  if (sectionId) {
+    setTimeout(() => {
+      const section = document.getElementById(sectionId);
+      if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  }
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+window.onclick = function(event) {
+  const modal = document.getElementById('faqModal');
+  if (event.target === modal) closeModal('faqModal');
+}
+</script>
+
+</body>
+</html>

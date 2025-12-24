@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details – Zollo Enterprises</title>
+
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<section id="header">
+  <a href="index.html">
+    <img src="icons/logo.png" class="logo" alt="Zollo Enterprises Logo">
+  </a>
+  <div>
+    <ul id="navbar">
+      <li><a class="active" href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="container">
+  <a href="shop.html">← Back to Shop</a>
+
+  <div class="product-wrapper">
+    <!-- Product Image -->
+    <div class="product-image">
+      <img id="product-image" src="" alt="Product Image" />
+    </div>
+
+    <!-- Product Details -->
+    <div class="product-details">
+      <h1 id="product-name">Product Name</h1>
+      <p class="price" id="product-price">KSh 0</p>
+
+      <p>
+        Reliable business laptop suitable for office work, programming,
+        and daily use.
+      </p>
+
+      <ul class="specs">
+        <li><strong>Processor:</strong> Intel Core i5</li>
+        <li><strong>RAM:</strong> 8GB DDR4</li>
+        <li><strong>Storage:</strong> 256GB SSD</li>
+        <li><strong>Screen:</strong> 14-inch Full HD</li>
+        <li><strong>OS:</strong> Windows 11</li>
+      </ul>
+
+      <div class="btn-group">
+  <a id="call-link" href="#" class="btn">Call to Buy</a>
+  <a id="whatsapp-link" href="#" class="btn secondary">WhatsApp</a>
+  <button class="btn" onclick="addToCart()">Add to Cart</button>
+  <a href="shop.html" class="btn secondary">Back to Shop</a>
+  <a href="cart.html" class="btn secondary">View Cart</a>
+</div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER (UNCHANGED) -->
+<footer class="footer">
+  <div class="col footer-about">
+    <img src="icons/logo.png" class="footer-logo" alt="Logo">
+    <h4>Contact</h4>
+    <p><i class="fas fa-location-dot"></i> Nairobi, Kenya</p>
+    <p><strong>Phone: </strong> 0757 354 567</p>
+    <p><strong>Hours: </strong> 24/7 Available</p>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>&copy; 2025 Zollo Enterprises | All Rights Reserved</p>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+
+  const name = params.get("name");
+  const price = Number(params.get("price"));
+  const image = params.get("image");
+
+  // Safety check
+  if (!name || !price || !image) {
+    alert("Invalid product link");
+    window.location.href = "shop.html";
+  }
+
+  // Inject product data
+  document.getElementById("product-name").textContent = name;
+  document.getElementById("product-price").textContent =
+    "KSh " + price.toLocaleString();
+  document.getElementById("product-image").src = image;
+
+  document.getElementById("call-link").href = "tel:+254767890125";
+  document.getElementById("whatsapp-link").href =
+    `https://wa.me/254767890125?text=Hello, I am interested in ${encodeURIComponent(name)}`;
+
+  function addToCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({
+        name: name,
+        price: price,
+        image: image,
+        quantity: 1
+      });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert(name + " added to cart ✅");
+  }
+
+  function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById("cart-count").textContent = count;
+  }
+
+  updateCartCount();
+</script>
+
+</body>
+</html>
+

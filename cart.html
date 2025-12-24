@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+      background: #fff;
+    }
+    h1 { margin-top: 0; }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+    .cart-item img {
+      width: 120px;
+      border-radius: 6px;
+    }
+    .cart-details { flex: 1; }
+
+    .price {
+      color: #0a7cff;
+      font-weight: bold;
+    }
+
+    .qty button {
+      padding: 5px 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .remove {
+      background: #d9534f;
+      color: #fff;
+    }
+
+    .checkout {
+      background: #0a7cff;
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px;
+      color: #777;
+    }
+
+    .total {
+      font-size: 20px;
+      text-align: right;
+      margin-top: 20px;
+    }
+
+    a {
+      text-decoration: none;
+      color: #0a7cff;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <a href="shop.html">← Continue Shopping</a>
+  <h1>Your Cart</h1>
+
+  <div id="cart-items"></div>
+
+  <div class="total" id="total"></div>
+
+  <button id="checkout-btn" class="checkout" onclick="toggleCheckout()">
+    Proceed to Checkout
+  </button>
+
+  <form id="checkout-form" style="margin-top:30px; display:none;">
+    <h2>Customer Details</h2>
+
+    <input type="text" id="name" placeholder="Your Name" required
+      style="width:100%;padding:10px;margin-bottom:10px;" />
+
+    <input type="text" id="location" placeholder="Your Location" required
+      style="width:100%;padding:10px;margin-bottom:10px;" />
+
+    <input type="tel" id="phone" placeholder="Phone Number" required
+      style="width:100%;padding:10px;margin-bottom:10px;" />
+
+    <button type="button" class="checkout" onclick="checkoutWhatsApp()">
+      Confirm Order via WhatsApp
+    </button>
+  </form>
+</div>
+
+<script>
+  const cartContainer = document.getElementById("cart-items");
+  const totalDiv = document.getElementById("total");
+  const checkoutBtn = document.getElementById("checkout-btn");
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function renderCart() {
+    cartContainer.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartContainer.innerHTML = '<div class="empty">Your cart is empty 🛒</div>';
+      totalDiv.innerHTML = "";
+      checkoutBtn.style.display = "none";
+      document.getElementById("checkout-form").style.display = "none";
+      updateCartCount();
+      return;
+    }
+
+    checkoutBtn.style.display = "block";
+
+    cart.forEach((item, index) => {
+      const price = Number(item.price);
+      const itemTotal = price * item.quantity;
+      total += itemTotal;
+
+      cartContainer.innerHTML += `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-details">
+            <h3>${item.name}</h3>
+            <div class="price">KSh ${price.toLocaleString()}</div>
+            <div class="qty">
+              <button onclick="changeQty(${index}, -1)">−</button>
+              <strong> ${item.quantity} </strong>
+              <button onclick="changeQty(${index}, 1)">+</button>
+            </div>
+          </div>
+          <button class="remove" onclick="removeItem(${index})">Remove</button>
+        </div>
+      `;
+    });
+
+    totalDiv.innerHTML = `Total: <strong>KSh ${total.toLocaleString()}</strong>`;
+    updateCartCount();
+  }
+
+  function changeQty(index, delta) {
+    cart[index].quantity += delta;
+    if (cart[index].quantity <= 0) cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  function toggleCheckout() {
+    if (cart.length === 0) return alert("Cart is empty");
+    document.getElementById("checkout-form").style.display = "block";
+  }
+
+  function checkoutWhatsApp() {
+    const name = document.getElementById("name").value.trim();
+    const location = document.getElementById("location").value.trim();
+    const phoneNo = document.getElementById("phone").value.trim();
+
+    if (!name || !location || !phoneNo) {
+      alert("Please fill in all details");
+      return;
+    }
+
+    let message = `Hello, I would like to order:%0A%0A`;
+
+    cart.forEach(item => {
+      message += `• ${item.name} (Qty: ${item.quantity}) - KSh ${item.price * item.quantity}%0A`;
+    });
+
+    const total = cart.reduce((sum, i) => sum + (Number(i.price) * i.quantity), 0);
+
+    message += `%0AName: ${name}%0ALocation: ${location}%0APhone: ${phoneNo}%0A`;
+    message += `%0ATotal: KSh ${total}`;
+
+    const phone = "254767890125";
+    window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+  }
+
+  function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const badge = document.getElementById("cart-count");
+    if (badge) badge.textContent = count;
+  }
+
+  renderCart();
+</script>
+
+</body>
+</html>
+
